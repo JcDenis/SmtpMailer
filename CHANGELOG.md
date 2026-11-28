@@ -1,12 +1,9 @@
 SmtpMailer 0.5 - 2026.11.28
 ===========================================================
-* Fix DA URLs
-* Add Claude to contributors
 * [fix] Report failed mails, configurable port, auth and certificate check, keep From as Reply-To, usable from config.php, no message in logs, dashboard warning
 * [lang] French translation
 * [docs] README: optional settings and login page mails
 * [docs] Add a user guide in French
-* [docs] Update the user guide: optional settings, login page mails, failure reporting
 
 SmtpMailer 0.4 - 2026.11.05
 ===========================================================
