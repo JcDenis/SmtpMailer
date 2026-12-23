@@ -78,7 +78,7 @@ Dans le message reçu :
 
 Le plugin testMail permet d'envoyer un mail depuis l'administration, pour vérifier la configuration :
 
-1. Ouvrez « Mail test » dans le menu « Système ».
+1. Ouvrez « Testeur de mail » dans le menu « Plugins ».
 2. Saisissez une adresse, un sujet et un message.
 3. Cliquez sur « Envoyer ».
 4. Vérifiez dans la boîte de réception.
