@@ -108,6 +108,7 @@ if (!function_exists('_mail')
             // Headers
             $from_name = class_exists(App::class) ? App::config()->vendorName() : 'Dotclear';
             $reply_to  = false;
+            $sender    = null;
             foreach ($headers as $header) {
                 if (!is_string($header) || !str_contains($header, ':')) {
                     continue;
@@ -117,15 +118,12 @@ if (!function_exists('_mail')
 
                 switch (strtolower($name)) {
                     case 'from':
-                        // Sender address must stay the SMTP account one, the given one is used to reply
+                        // Sender address must stay the SMTP account one, the given one is used to reply if there is no Reply-To header
                         foreach ($addresses($decoded) as $address) {
                             if ($address['name'] !== '') {
                                 $from_name = $address['name'];
                             }
-                            if (!$reply_to && strcasecmp($address['address'], $from) !== 0) {
-                                $mail->addReplyTo($address['address'], $address['name']);
-                                $reply_to = true;
-                            }
+                            $sender = $address;
 
                             break;
                         }
@@ -153,6 +151,10 @@ if (!function_exists('_mail')
                     default:
                         $mail->addCustomHeader($name, $value);
                 }
+            }
+
+            if (!$reply_to && $sender !== null && strcasecmp($sender['address'], $from) !== 0) {
+                $mail->addReplyTo($sender['address'], $sender['name']);
             }
 
             // Recipients

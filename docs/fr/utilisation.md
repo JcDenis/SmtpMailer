@@ -70,7 +70,7 @@ Une fois les lignes ajoutées, tous les mails de Dotclear et des plugins passent
 Dans le message reçu :
 
 * l'adresse de l'expéditeur est toujours `SMTP_MAILER_FROM`, avec le nom « Dotclear », ou le nom donné par Dotclear ou le plugin qui envoie le mail ;
-* quand Dotclear ou un plugin demande une autre adresse d'expéditeur, elle devient l'adresse de réponse : répondre au mail écrit donc à la bonne personne ;
+* quand Dotclear ou un plugin demande une autre adresse d'expéditeur, elle devient l'adresse de réponse (sauf s'il indique déjà une adresse de réponse, qui est alors la seule utilisée) : répondre au mail écrit donc à la bonne personne ;
 * le texte est envoyé en UTF-8, en texte brut, ou en HTML si le plugin qui envoie le mail le demande ;
 * les autres en-têtes ajoutés par un plugin sont conservés.
 
